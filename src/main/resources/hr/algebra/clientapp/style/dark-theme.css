@@ -1,0 +1,37 @@
+.root{
+    -fx-base:black;
+    -fx-background-color:black;
+    -fx-control-inner-background: #3c3f41;
+    -fx-accent: #4a88ff;
+    -fx-text-fill:white
+}
+
+.label{
+    -fx-text-fill:white
+}
+
+.button{
+    -fx-background-color: #3c3f41;
+    -fx-text-fill:white
+}
+
+.btnUpdate{
+    -fx-text-fill:white;
+}
+
+.btnDelete{
+    -fx-text-fill:white;
+}
+
+.table-view{
+    -fx-background-color: #2b2b2b;
+    -fx-inner-control-background: #3c3f41;
+}
+
+.menu-bar{
+    -fx-background-color: #2b2b2b;
+}
+
+.menu-item{
+    -fx-text-fill:white;
+}
