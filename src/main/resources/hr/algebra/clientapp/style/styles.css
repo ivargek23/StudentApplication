@@ -1,5 +1,5 @@
 #welcome_page {
-    -fx-background-color: linear-gradient(to bottom, #57C785 0%, #EDDD53 100%);
+    -fx-background-color: linear-gradient(to right, #ebead5 0%, #dedc53 100%);
     -fx-font-family: "Baskerville";
     -fx-font-size: 20px;
 }
@@ -21,8 +21,34 @@
     -fx-margin-bottom: 10px;
 }
 
-#lblEmailError, #lblNameError, #lblIdError {
+#btnContinue {
+    -fx-border-color: #000000;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-font-size: 18px;
+}
+
+#btnContinue:hover {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+}
+
+#lblEmailError, #lblNameError, #lblIdError, #lblAgeError {
     -fx-text-fill: red;
+}
+
+#btnAdd, #btnAddStudent {
+    -fx-background-color: dodgerblue;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+}
+
+#btnFetch {
+    -fx-background-color: dodgerblue;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
 }
 
 #btnCancel {
@@ -35,4 +61,69 @@
     -fx-background-color: green;
     -fx-text-fill: white;
     -fx-font-size: 15px;
+}
+
+#btnDelete {
+    -fx-background-color: red;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-margin-right: 10px;
+    -fx-end-margin: 10px;
+}
+
+#studentsTable {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Baskerville";
+    -fx-font-size: 14px;
+}
+
+#studentsTable .column-header-background {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+}
+
+#studentsTable .column-header .label {
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+}
+#studentsTable .table-row-cell {
+    -fx-border-color: transparent;
+    -fx-background-color: white;
+}
+
+#studentsTable .table-row-cell:odd {
+    -fx-background-color: #fafafa;
+}
+#studentsTable .table-row-cell:hover {
+    -fx-background-color: #f1f5f9;
+}
+#studentsTable .table-row-cell:selected {
+    -fx-background-color: #3b82f6;
+}
+#studentsTable .table-cell {
+    -fx-padding: 10 8 10 8;
+    -fx-border-color: transparent;
+}
+
+#mbContainer {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Baskerville";
+    -fx-font-size: 14px;
+}
+
+#addStudentForm {
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+    -fx-hgap: 10px;
+    -fx-vgap: 10px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
 }

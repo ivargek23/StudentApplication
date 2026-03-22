@@ -56,10 +56,21 @@
             </Button>
          </children>
       </HBox>
-      <Slider fx:id="sliderAge" majorTickUnit="1.0" max="75.0" min="18.0" minHeight="50.0" minorTickCount="1" showTickLabels="true" showTickMarks="true" snapToTicks="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets left="20.0" right="10.0" />
-         </GridPane.margin>
-      </Slider>
+      <Label fx:id="lblNameError" alignment="BOTTOM_CENTER" text="Name is required" GridPane.columnIndex="1" GridPane.rowIndex="1">
+          <GridPane.margin>
+              <Insets left="20.0" top="50.0" />
+          </GridPane.margin>
+      </Label>
+      <Label fx:id="lblEmailError" text="Email is required" GridPane.columnIndex="1" GridPane.rowIndex="3">
+          <GridPane.margin>
+              <Insets left="20.0" top="50.0" />
+          </GridPane.margin>
+      </Label>
+      <TextField fx:id="tfAge" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <Label fx:id="lblAgeError" text="Age is required" GridPane.columnIndex="1" GridPane.rowIndex="2" >
+       <GridPane.margin>
+           <Insets left="20.0" top="50.0" />
+       </GridPane.margin>
+      </Label>
    </children>
 </GridPane>

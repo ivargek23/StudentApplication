@@ -30,12 +30,12 @@ public class StudentController implements Initializable {
     @FXML private TableColumn<Student, String> name;
     @FXML private TableColumn<Student, Integer> age;
     @FXML private TableColumn<Student, String> email;
-    @FXML private TextField searchField;
     @FXML private Button btnFetch;
     @FXML private ProgressBar progressBar;
     @FXML private Label lblLoading;
     @FXML private MenuItem miChangeTheme;
     @FXML private MenuItem miClose;
+    @FXML private MenuBar mbContainer;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -81,11 +81,19 @@ public class StudentController implements Initializable {
             studentsTable.setItems(
                     FXCollections.observableArrayList(fetchStudentsTask.getValue())
             );
+            studentsTable.getSelectionModel().clearSelection();
+
+            if (!studentsTable.getItems().isEmpty()) {
+                studentsTable.getSelectionModel().selectLast();
+                studentsTable.scrollTo(studentsTable.getItems().size() - 1);
+            }
             showLoadingAnimation(false);
         });
 
         fetchStudentsTask.setOnFailed(event -> {
-            MessageUtils.showAlert(Alert.AlertType.ERROR, "Error", "Failed to fetch students");
+            Throwable throwable = fetchStudentsTask.getException();
+            String message = throwable != null ? throwable.getMessage() : "Unknown error occurred";
+            MessageUtils.showAlert(Alert.AlertType.ERROR, "Error", message);
             showLoadingAnimation(false);
         });
         new Thread(fetchStudentsTask).start();
@@ -138,8 +146,9 @@ public class StudentController implements Initializable {
             }
         };
         deleteStudentTask.setOnSucceeded(event -> {
-            studentsTable.getItems().remove(selectedStudent);
             MessageUtils.showAlert(Alert.AlertType.INFORMATION, "Delete Student", "Student deleted successfully");
+
+            loadStudentsAsync();
         });
 
         deleteStudentTask.setOnFailed(event -> {

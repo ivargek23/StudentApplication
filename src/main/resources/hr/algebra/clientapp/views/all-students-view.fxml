@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hr.algebra.clientapp.controller.StudentController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../style/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hr.algebra.clientapp.controller.StudentController">
    <center>
       <TableView fx:id="studentsTable" editable="true" BorderPane.alignment="CENTER">
         <columns>
@@ -25,7 +25,7 @@
       </TableView>
    </center>
    <top>
-      <MenuBar BorderPane.alignment="CENTER">
+      <MenuBar fx:id="mbContainer" BorderPane.alignment="CENTER">
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
@@ -53,7 +53,7 @@
                   <Insets right="40.0" />
                </HBox.margin>
             </Button>
-            <Button fx:id="btnFetch" mnemonicParsing="false" onAction="#onBtnFetchClick" text="Refresh list" />
+            <Button fx:id="btnFetch" mnemonicParsing="false" onAction="#onBtnFetchClick" prefHeight="29.0" prefWidth="119.0" text="Refresh list" />
             <ProgressBar fx:id="progressBar" prefHeight="20.0" prefWidth="58.0" progress="0.0" visible="false">
                <HBox.margin>
                   <Insets left="30.0" />
@@ -74,12 +74,12 @@
                <Insets left="10.0" top="10.0" />
             </VBox.margin>
          </Label>
-         <Button fx:id="btnUpdate" minWidth="160.0" mnemonicParsing="false" onAction="#onBtnUpdateClick" text="Update">
+         <Button fx:id="btnUpdate" minWidth="147.0" mnemonicParsing="false" onAction="#onBtnUpdateClick" prefHeight="29.0" prefWidth="147.0" text="Update">
             <VBox.margin>
                <Insets left="10.0" />
             </VBox.margin>
          </Button>
-         <Button fx:id="btnDelete" minWidth="160.0" mnemonicParsing="false" onAction="#deleteStudent" text="Delete">
+         <Button fx:id="btnDelete" minWidth="146.0" mnemonicParsing="false" onAction="#deleteStudent" prefHeight="29.0" prefWidth="149.0" text="Delete">
             <VBox.margin>
                <Insets left="10.0" top="30.0" />
             </VBox.margin>
