@@ -1,0 +1,28 @@
+.tab-pane {
+    -fx-tab-min-width: 120px;
+    -fx-tab-min-height: 30px;
+}
+
+.tab {
+    -fx-background-insets: 0 1 0 1,0,0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #f5f5f5;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #32cd32;
+}
+
+.tab .tab-label {
+    -fx-alignment: CENTER;
+    -fx-text-fill: #828282;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+.tab:selected .tab-label {
+    -fx-alignment: CENTER;
+    -fx-text-fill: #ffffff;
+}

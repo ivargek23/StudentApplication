@@ -1,10 +1,11 @@
-package hr.algebra.clientapp.controller;
+package hr.algebra.clientapp.controller.student;
 
 import hr.algebra.clientapp.model.Student;
-import hr.algebra.clientapp.services.HTTPClientService;
-import hr.algebra.clientapp.services.HTTPClientServiceImpl;
+import hr.algebra.clientapp.services.HTTPStudentClientService;
+import hr.algebra.clientapp.services.HTTPStudentClientServiceImpl;
 import hr.algebra.clientapp.utils.MessageUtils;
 import hr.algebra.clientapp.utils.SceneUtils;
+import hr.algebra.clientapp.utils.ViewUtils;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 public class StudentController implements Initializable {
-    private final HTTPClientService service = new HTTPClientServiceImpl();
+    private final HTTPStudentClientService service = new HTTPStudentClientServiceImpl();
     @FXML private Label errorLabel;
     @FXML private Button btnAdd;
     @FXML private Button btnUpdate;
@@ -53,18 +54,7 @@ public class StudentController implements Initializable {
 
     private void setupTableSelection() {
         studentsTable.setEditable(true);
-        studentsTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
-        btnUpdate.setDisable(true);
-        btnDelete.setDisable(true);
-
-        studentsTable
-                .getSelectionModel()
-                .selectedItemProperty()
-                .addListener((observableValue, oldValue, newValue) -> {
-                    boolean isSelected = newValue != null;
-                    btnUpdate.setDisable(!isSelected);
-                    btnDelete.setDisable(!isSelected);
-                });
+        ViewUtils.setupTableSelection(studentsTable);
     }
 
     private void loadStudentsAsync() {
@@ -87,6 +77,9 @@ public class StudentController implements Initializable {
                 studentsTable.getSelectionModel().selectLast();
                 studentsTable.scrollTo(studentsTable.getItems().size() - 1);
             }
+            else {
+                studentsTable.setPlaceholder(new Label("No students found"));
+            }
             showLoadingAnimation(false);
         });
 
@@ -101,6 +94,7 @@ public class StudentController implements Initializable {
 
     private void showLoadingAnimation(boolean loading) {
         btnFetch.setDisable(loading);
+        studentsTable.setPlaceholder(new Label(""));
         progressBar.setVisible(loading);
         lblLoading.setVisible(loading);
         if (loading) {

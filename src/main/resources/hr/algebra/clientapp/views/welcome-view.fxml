@@ -12,9 +12,9 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <Label fx:id="welcomeText" prefHeight="45.0" prefWidth="307.0" text="Welcome to Students application" />
-    <ImageView fitHeight="500.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true">
-        <Image url="@../images/students.jpg" />
+    <Label fx:id="welcomeText" prefHeight="45.0" prefWidth="507.0" text="Welcome to Students application" alignment="CENTER"/>
+    <ImageView fx:id="ivWorkspace" fitHeight="400.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
+        <Image fx:id="ivImg" url="@../images/workspace.jpg" />
     </ImageView>
-    <Button fx:id="btnContinue" onAction="#onHelloButtonClick" prefHeight="36.0" prefWidth="193.0" text="Click to continue" />
+    <Button fx:id="btnContinue" onAction="#onHelloButtonClick" prefHeight="50.0" prefWidth="320.0" text="Click to continue" />
 </VBox>

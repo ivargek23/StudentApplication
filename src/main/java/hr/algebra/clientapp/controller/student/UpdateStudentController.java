@@ -1,10 +1,10 @@
-package hr.algebra.clientapp.controller;
+package hr.algebra.clientapp.controller.student;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import hr.algebra.clientapp.dto.UpdateStudentDto;
 import hr.algebra.clientapp.model.Student;
-import hr.algebra.clientapp.services.HTTPClientService;
-import hr.algebra.clientapp.services.HTTPClientServiceImpl;
+import hr.algebra.clientapp.services.HTTPStudentClientService;
+import hr.algebra.clientapp.services.HTTPStudentClientServiceImpl;
 import hr.algebra.clientapp.utils.MessageUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -24,12 +24,11 @@ import java.util.ResourceBundle;
 
 public class UpdateStudentController implements Initializable {
 
-    private final HTTPClientService service = new HTTPClientServiceImpl();
+    private final HTTPStudentClientService service = new HTTPStudentClientServiceImpl();
     public Label lblNameError;
     public Label lblEmailError;
     @FXML public Label lblAgeError;
-    @Setter
-    private Runnable onSuccess;
+    @Setter private Runnable onSuccess;
     @FXML public Label lblId;
     @FXML public Label lblName;
     @FXML public Label lblAge;
@@ -65,7 +64,6 @@ public class UpdateStudentController implements Initializable {
         tfId.setText(selectedStudent.getId().toString());
         tfId.setDisable(true);
         tfName.setText(selectedStudent.getName());
-        //sliderAge.setValue(selectedStudent.getAge());
         tfAge.setText(selectedStudent.getAge().toString());
         tfEmail.setText(selectedStudent.getEmail());
     }
@@ -86,7 +84,6 @@ public class UpdateStudentController implements Initializable {
             lblAgeError.setText("Age must be between 18 and 75");
         }
         student.setAge(Integer.parseInt(tfAge.getText()));
-       // student.setAge((int) sliderAge.getValue());
         student.setEmail(tfEmail.getText());
 
         try {
@@ -118,7 +115,6 @@ public class UpdateStudentController implements Initializable {
         }
 
         if (!tfEmail.getText().matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
-            //MessageUtils.showAlert(Alert.AlertType.ERROR, "Update student", "Invalid email format");
             lblEmailError.setText("Invalid email format");
             lblEmailError.setVisible(true);
             isValid = false;
