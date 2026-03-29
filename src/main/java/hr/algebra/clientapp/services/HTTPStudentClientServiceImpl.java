@@ -13,7 +13,7 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-public class HTTPClientServiceImpl implements HTTPClientService {
+public class HTTPStudentClientServiceImpl implements HTTPStudentClientService {
 
     @Override
     public List<Student> getALlStudents() throws JsonProcessingException {

@@ -1,0 +1,48 @@
+.root {
+    -fx-font-family: Baskerville;
+}
+#gpCourseDetails {
+    -fx-hgap: 12px;
+    -fx-vgap: 12px;
+    -fx-padding: 15px;
+    -fx-alignment: center;
+    -fx-background-color: #f0fff0;
+
+    -fx-border-color: #32cd32;
+    -fx-border-width: 2px;
+}
+
+#gpCourseDetails Label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: top-left;
+}
+
+#gpCourseDetails TextField {
+    -fx-border-color: #32cd32;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+#gpCourseDetails TextArea {
+    -fx-border-color: #32cd32;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+#lblTitle {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+#btnBack {
+    -fx-background-color: dodgerblue;
+    -fx-text-fill: white;
+    -fx-position: center;
+    -fx-width: 40px;
+}
+
+#btnBack:hover {
+    -fx-cursor: hand;
+}

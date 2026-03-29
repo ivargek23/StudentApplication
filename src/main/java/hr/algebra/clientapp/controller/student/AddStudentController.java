@@ -1,10 +1,10 @@
-package hr.algebra.clientapp.controller;
+package hr.algebra.clientapp.controller.student;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import hr.algebra.clientapp.dto.CreateStudentDto;
 import hr.algebra.clientapp.model.Student;
-import hr.algebra.clientapp.services.HTTPClientService;
-import hr.algebra.clientapp.services.HTTPClientServiceImpl;
+import hr.algebra.clientapp.services.HTTPStudentClientService;
+import hr.algebra.clientapp.services.HTTPStudentClientServiceImpl;
 import hr.algebra.clientapp.utils.MessageUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 public class AddStudentController {
-    private final HTTPClientService service = new HTTPClientServiceImpl();
+    private final HTTPStudentClientService service = new HTTPStudentClientServiceImpl();
     @Setter private Runnable onSuccess;
     @FXML private GridPane addStudentForm;
     @FXML private Button btnAddStudent;

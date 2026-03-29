@@ -13,57 +13,33 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../style/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hr.algebra.clientapp.controller.StudentController">
+<?import javafx.scene.layout.StackPane?>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="800.0" stylesheets="@../style/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hr.algebra.clientapp.controller.student.StudentController">
    <center>
-      <TableView fx:id="studentsTable" editable="true" BorderPane.alignment="CENTER">
-        <columns>
-          <TableColumn fx:id="id" minWidth="-Infinity" prefWidth="75.0" text="Id" />
-          <TableColumn fx:id="name" minWidth="-Infinity" prefWidth="76.0" text="Name" />
-            <TableColumn fx:id="age" minWidth="-Infinity" prefWidth="134.0" text="Age" />
-            <TableColumn fx:id="email" minWidth="-Infinity" prefWidth="154.0" text="Email" />
-        </columns>
-      </TableView>
+       <StackPane>
+           <TableView fx:id="studentsTable" editable="true">
+               <columns>
+                   <TableColumn fx:id="id" prefWidth="72.0" text="Id" />
+                   <TableColumn fx:id="name" prefWidth="196.0" text="Name" />
+                   <TableColumn fx:id="age" prefWidth="116.0" text="Age" />
+                   <TableColumn fx:id="email" prefWidth="243.0" text="Email" />
+               </columns>
+           </TableView>
+           <VBox alignment="CENTER" visible="${progressBar.visible}" style="-fx-end-margin: 10px;">
+               <ProgressBar fx:id="progressBar" prefWidth="150.0" visible="false" />
+               <Label fx:id="lblLoading" text="Loading students..." />
+           </VBox>
+       </StackPane>
    </center>
-   <top>
-      <MenuBar fx:id="mbContainer" BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-              <MenuItem fx:id="miClose" mnemonicParsing="false" onAction="#miCloseClick" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem fx:id="miChangeTheme" mnemonicParsing="false" onAction="#miChangeThemeClick" text="Change theme" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem fx:id="miAbout" mnemonicParsing="false" onAction="#onAboutMenuItemClick" text="About" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-   </top>
    <bottom>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" stylesheets="@../style/styles.css" BorderPane.alignment="CENTER">
          <children>
             <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onAddStudentButtonClick" text="Add new student">
                <HBox.margin>
-                  <Insets right="40.0" />
+                  <Insets right="20.0" />
                </HBox.margin>
             </Button>
             <Button fx:id="btnFetch" mnemonicParsing="false" onAction="#onBtnFetchClick" prefHeight="29.0" prefWidth="119.0" text="Refresh list" />
-            <ProgressBar fx:id="progressBar" prefHeight="20.0" prefWidth="58.0" progress="0.0" visible="false">
-               <HBox.margin>
-                  <Insets left="30.0" />
-               </HBox.margin>
-            </ProgressBar>
-            <Label fx:id="lblLoading" text="Loading table..." visible="false">
-               <HBox.margin>
-                  <Insets left="30.0" />
-               </HBox.margin>
-            </Label>
          </children>
       </HBox>
    </bottom>
